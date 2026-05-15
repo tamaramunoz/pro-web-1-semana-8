@@ -1,0 +1,80 @@
+@media screen and (min-width: 1201px) {
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    padding: 40px;
+  }
+    
+  h1 {
+    font-size: 3rem;
+  }
+  h2 {
+    font-size: 2.5rem;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    filter: grayscale(100%);
+  }
+  
+  nav, iframe, .seccion-audio {
+    display: none; 
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .grid-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  /* las tarjetas de especialidades o platos se ajustan usando flex-wrap */
+  .area-menu {
+    display: flex;
+    flex-wrap: wrap; /* si no cabe, el elemento salta a la siguiente línea */
+    flex-direction: column;
+  }
+
+  /* el menú de navegación cambia de fila a columna */
+  nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* reordenamiento: podemos mover elementos importantes arriba sin tocar el HTML */
+  .area-promociones {
+    order: -1;  /* las promociones aparecen primero en móviles */
+  }
+
+  .tablas-menu {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #platos, #bebidas, #postres {
+    width: 100%;
+    margin: 0 0 16px 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* modificación de la galería en móviles */
+  .galeria-flex {
+    flex-direction: column; /* apila las fotos de la galería */
+    align-items: center;
+  }
+
+  .tarjeta-plato {
+    width: 100%; /* cada foto ocupa el ancho total de la pantalla */
+    max-width: 400px;
+  }
+}
